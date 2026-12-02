@@ -187,8 +187,28 @@ No Windows (PowerShell): `.\mvnw.cmd spring-boot:run`
 docker compose -f docker/docker-compose.yml up -d
 SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run
 ```
-As tabelas são criadas pelo Flyway (`db/migration`). Variáveis opcionais: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`,
-`SERVER_PORT`, `CAPACIDADE_DIARIA_MINUTOS`.
+
+No Windows (PowerShell):
+
+```powershell
+docker compose -f docker/docker-compose.yml up -d
+$env:SPRING_PROFILES_ACTIVE = "postgres"
+.\mvnw.cmd spring-boot:run
+```
+
+Se a porta 5432 já estiver em uso por outro PostgreSQL, suba o container em outra porta e aponte a aplicação para ela:
+
+```powershell
+$env:POSTGRES_PORTA = "5433"
+docker compose -f docker/docker-compose.yml up -d
+$env:SPRING_PROFILES_ACTIVE = "postgres"
+$env:DB_URL = "jdbc:postgresql://localhost:5433/encomendas"
+.\mvnw.cmd spring-boot:run
+```
+
+As tabelas são criadas pelo Flyway (`db/migration`). Nesse perfil não há dados de exemplo: o banco começa vazio
+e os dados ficam salvos entre execuções. Variáveis opcionais: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`,
+`SERVER_PORT`, `CAPACIDADE_DIARIA_MINUTOS`, `POSTGRES_PORTA`.
 
 ### Testes
 
