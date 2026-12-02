@@ -1,0 +1,241 @@
+classDiagram
+    direction TB
+
+    class ClienteEntity {
+        -Long id
+        -String nome
+        -String telefone
+        -String email
+        -String observacoes
+        -boolean ativo
+        -LocalDateTime dataCadastro
+        +alterarNome(String nome) void
+        +alterarContato(String telefone, String email) void
+        +alterarObservacoes(String observacoes) void
+        +ativar() void
+        +inativar() void
+    }
+
+    class ColaboradorEntity {
+        -Long id
+        -String nome
+        -FuncaoColaborador funcao
+        -String telefone
+        -boolean ativo
+        +alterarNome(String nome) void
+        +alterarTelefone(String telefone) void
+        +alterarFuncao(FuncaoColaborador funcao) void
+        +atuaNaProducao() boolean
+        +ativar() void
+        +inativar() void
+    }
+
+    class MaterialEntity {
+        -Long id
+        -String nome
+        -UnidadeMedida unidadeMedida
+        -BigDecimal quantidadeEstoque
+        -BigDecimal estoqueMinimo
+        -BigDecimal custoUnitario
+        -boolean ativo
+        +registrarEntrada(BigDecimal qtd, BigDecimal custo) void
+        +consumir(BigDecimal qtd) void
+        +ajustarEstoque(BigDecimal qtdContada) void
+        +possuiQuantidade(BigDecimal qtd) boolean
+        +estaAbaixoDoMinimo() boolean
+        +alterarNome(String nome) void
+        +alterarEstoqueMinimo(BigDecimal minimo) void
+        +ativar() void
+        +inativar() void
+    }
+
+    class ProdutoEntity {
+        -Long id
+        -String nome
+        -String descricao
+        -BigDecimal precoBase
+        -Integer tempoProducaoMinutos
+        -boolean ativo
+        +alterarDescricao(String nome, String descricao) void
+        +alterarPrecoBase(BigDecimal preco) void
+        +alterarTempoProducao(Integer minutos) void
+        +definirMaterial(MaterialEntity m, BigDecimal qtd) void
+        +removerMaterial(Long materialId) void
+        +ativar() void
+        +inativar() void
+    }
+
+    class ProdutoMaterialEntity {
+        -Long id
+        -BigDecimal quantidade
+        +alterarQuantidade(BigDecimal qtd) void
+    }
+
+    class EncomendaEntity {
+        -Long id
+        -String codigo
+        -CanalAtendimento canalOrigem
+        -String ocasiao
+        -StatusEncomenda status
+        -LocalDateTime dataPedido
+        -LocalDate dataEntregaPrevista
+        -BigDecimal valorDesconto
+        -String motivoDesconto
+        -BigDecimal custoMateriais
+        -String observacoes
+        +adicionarItem(ProdutoEntity, Integer, BigDecimal, String) ItemEncomendaEntity
+        +removerItem(Long itemId) void
+        +solicitarAlteracao(String, Long, String, ColaboradorEntity) AlteracaoEncomendaEntity
+        +confirmarCienciaAlteracao(Long alteracaoId, ColaboradorEntity c) void
+        +alterarDataEntrega(LocalDate data, String responsavel) void
+        +confirmar(String responsavel) void
+        +validarInicioProducao() void
+        +iniciarProducao(BigDecimal custo, String responsavel) void
+        +aguardarMaterial(String faltantes, String responsavel) void
+        +marcarComoPronta(String responsavel) void
+        +cancelar(String motivo, String responsavel) void
+        +registrarPagamento(valor, tipo, forma, colab, obs) PagamentoEntity
+        +aplicarDesconto(BigDecimal valor, String motivo, String responsavel) void
+        +registrarEntrega(TipoEntrega, String, String, ColaboradorEntity) EntregaEntity
+        +atribuirResponsavel(ColaboradorEntity c) void
+        +removerResponsavel(ColaboradorEntity c) void
+        +getValorFinal() BigDecimal
+        +getSaldoDevedor() BigDecimal
+        +isQuitada() boolean
+        +getMargem() BigDecimal
+        +calcularNecessidadeMateriais() Map
+        +listarPendencias(int diasAlerta) List
+    }
+
+    class ItemEncomendaEntity {
+        -Long id
+        -Integer quantidade
+        -BigDecimal precoUnitario
+        -String personalizacao
+        -Integer versaoPersonalizacao
+        ~alterarPersonalizacao(String nova) void
+        +getSubtotal() BigDecimal
+        +getTempoProducaoMinutos() int
+    }
+
+    class AlteracaoEncomendaEntity {
+        -Long id
+        -String descricao
+        -String personalizacaoAnterior
+        -String personalizacaoNova
+        -StatusAlteracao status
+        -boolean geraRetrabalho
+        -LocalDateTime dataSolicitacao
+        -LocalDateTime dataCiencia
+        ~confirmarCiencia(ColaboradorEntity c) void
+        +isPendente() boolean
+    }
+
+    class HistoricoStatusEncomendaEntity {
+        -Long id
+        -StatusEncomenda statusAnterior
+        -StatusEncomenda statusNovo
+        -String responsavel
+        -String observacao
+        -LocalDateTime dataAlteracao
+    }
+
+    class PagamentoEntity {
+        -Long id
+        -BigDecimal valor
+        -TipoPagamento tipo
+        -FormaPagamento forma
+        -LocalDateTime dataPagamento
+        -String observacao
+    }
+
+    class EntregaEntity {
+        -Long id
+        -TipoEntrega tipo
+        -String endereco
+        -String recebidoPor
+        -LocalDateTime dataEntrega
+    }
+
+    class StatusEncomenda {
+        <<enumeration>>
+        RECEBIDA
+        CONFIRMADA
+        AGUARDANDO_MATERIAL
+        EM_PRODUCAO
+        PRONTA
+        ENTREGUE
+        CANCELADA
+    }
+    class CanalAtendimento {
+        <<enumeration>>
+        WHATSAPP
+        INSTAGRAM
+        PRESENCIAL
+        TELEFONE
+    }
+    class StatusAlteracao {
+        <<enumeration>>
+        PENDENTE_CIENCIA
+        CIENTE
+    }
+    class FuncaoColaborador {
+        <<enumeration>>
+        ATENDIMENTO
+        PRODUCAO
+        ADMINISTRACAO
+        ENTREGA
+    }
+    class UnidadeMedida {
+        <<enumeration>>
+        UNIDADE
+        METRO
+        FOLHA
+        GRAMA
+        QUILOGRAMA
+        MILILITRO
+        LITRO
+    }
+    class TipoPagamento {
+        <<enumeration>>
+        SINAL
+        PARCIAL
+        QUITACAO
+    }
+    class FormaPagamento {
+        <<enumeration>>
+        PIX
+        DINHEIRO
+        CARTAO_DEBITO
+        CARTAO_CREDITO
+        TRANSFERENCIA
+    }
+    class TipoEntrega {
+        <<enumeration>>
+        RETIRADA_NA_LOJA
+        ENTREGA_NO_ENDERECO
+    }
+
+    ClienteEntity "1" <-- "0..*" EncomendaEntity : cliente (ManyToOne)
+    EncomendaEntity "1" *-- "1..*" ItemEncomendaEntity : itens (OneToMany)
+    EncomendaEntity "1" *-- "0..*" AlteracaoEncomendaEntity : alteracoes (OneToMany)
+    EncomendaEntity "1" *-- "1..*" HistoricoStatusEncomendaEntity : historico (OneToMany)
+    EncomendaEntity "1" o-- "0..*" PagamentoEntity : pagamentos (OneToMany)
+    EncomendaEntity "1" -- "0..1" EntregaEntity : entrega (OneToOne)
+    EncomendaEntity "0..*" -- "0..*" ColaboradorEntity : responsaveis (ManyToMany)
+    ItemEncomendaEntity "0..*" --> "1" ProdutoEntity : produto (ManyToOne)
+    AlteracaoEncomendaEntity "0..*" --> "0..1" ItemEncomendaEntity : item (ManyToOne)
+    AlteracaoEncomendaEntity "0..*" --> "1" ColaboradorEntity : registradaPor / cienciaPor
+    ProdutoEntity "1" *-- "0..*" ProdutoMaterialEntity : materiais (OneToMany)
+    ProdutoMaterialEntity "0..*" --> "1" MaterialEntity : material (ManyToOne)
+    PagamentoEntity "0..*" --> "1" ColaboradorEntity : recebidoPor (ManyToOne)
+    EntregaEntity "0..*" --> "1" ColaboradorEntity : entregador (ManyToOne)
+
+    EncomendaEntity ..> StatusEncomenda
+    EncomendaEntity ..> CanalAtendimento
+    AlteracaoEncomendaEntity ..> StatusAlteracao
+    ColaboradorEntity ..> FuncaoColaborador
+    MaterialEntity ..> UnidadeMedida
+    PagamentoEntity ..> TipoPagamento
+    PagamentoEntity ..> FormaPagamento
+    EntregaEntity ..> TipoEntrega
