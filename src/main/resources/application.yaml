@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: gestao-encomendas
+
+  profiles:
+    active: local
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# Capacidade de produção usada pela agenda para não prometer datas já lotadas.
+# Valor inicial: 4 colaboradores de produção x 8h = 1920 minutos/dia (a confirmar com o proprietário).
+encomendas:
+  capacidade-diaria-minutos: ${CAPACIDADE_DIARIA_MINUTOS:1920}
+  dias-alerta-prazo: 2

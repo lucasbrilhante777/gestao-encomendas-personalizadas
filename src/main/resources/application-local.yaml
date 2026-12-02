@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:encomendas;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # As tabelas são criadas pelas migrations do Flyway; o Hibernate apenas valida o mapeamento.
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # No perfil local também carregamos dados de exemplo para demonstração.
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.flywaydb: INFO

@@ -1,0 +1,6 @@
+# Perfil para rodar com o PostgreSQL do docker/docker-compose.yml
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/encomendas}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:123456}
