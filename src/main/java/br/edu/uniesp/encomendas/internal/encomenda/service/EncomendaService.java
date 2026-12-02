@@ -11,6 +11,7 @@ import br.edu.uniesp.encomendas.internal.encomenda.entity.EncomendaEntity;
 import br.edu.uniesp.encomendas.internal.encomenda.entity.StatusEncomenda;
 import br.edu.uniesp.encomendas.internal.encomenda.mapper.EncomendaMapper;
 import br.edu.uniesp.encomendas.internal.encomenda.repository.EncomendaRepository;
+import br.edu.uniesp.encomendas.internal.encomenda.repository.EncomendaSpecifications;
 import br.edu.uniesp.encomendas.internal.material.entity.MaterialEntity;
 import br.edu.uniesp.encomendas.internal.produto.entity.ProdutoEntity;
 import br.edu.uniesp.encomendas.internal.produto.service.ProdutoService;
@@ -77,7 +78,8 @@ public class EncomendaService {
     @Transactional(readOnly = true)
     public Page<EncomendaResumoResponse> pesquisar(StatusEncomenda status, Long clienteId,
                                                    LocalDate dataInicio, LocalDate dataFim, Pageable pageable) {
-        return encomendaRepository.pesquisar(status, clienteId, dataInicio, dataFim, pageable)
+        return encomendaRepository
+                .findAll(EncomendaSpecifications.filtrar(status, clienteId, dataInicio, dataFim), pageable)
                 .map(EncomendaMapper::paraResumoResposta);
     }
 
