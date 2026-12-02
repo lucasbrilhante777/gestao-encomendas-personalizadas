@@ -20,7 +20,7 @@
 
 ## 1. Qual dificuldade é prioritária e por quê?
 
-**A falta de uma fonte única e confiável sobre cada encomenda (P3).** Ela é a causa comum de quase
+A falta de uma fonte única e confiável sobre cada encomenda (P3). Ela é a causa comum de quase
 todos os outros problemas. No caso relatado, os três prejuízos da mesma semana (produto diferente do
 pedido, atraso por falta de material e entrega sem conferir o pagamento) aconteceram porque cada informação
 estava com uma pessoa diferente. Organizar a encomenda como registro central também é o que viabiliza
@@ -28,25 +28,25 @@ resolver P1, P2, P4 e P5.
 
 ## 2. Como pretendo enfrentar o problema?
 
-Com uma API (back-end) onde **a encomenda é o registro central** e todas as ações passam por ela.
-O atendimento, a produção e o proprietário consultam e atualizam o **mesmo** registro, sem retrabalho.
-O sistema também aplica **regras de negócio que impedem os erros relatados**:
+Com uma API (back-end) onde a encomenda é o registro central e todas as ações passam por ela.
+O atendimento, a produção e o proprietário consultam e atualizam o mesmo registro, sem retrabalho.
+O sistema também aplica regras de negócio que impedem os erros relatados:
 
-- uma alteração do cliente fica **pendente** até a produção confirmar que viu, e a produção não inicia
+- uma alteração do cliente fica pendente até a produção confirmar que viu, e a produção não inicia
   nem conclui enquanto houver alteração pendente;
-- a encomenda só é confirmada se o dia de entrega tiver **capacidade de produção** livre;
-- a produção só inicia se houver **material em estoque**; caso contrário, o sistema informa exatamente o que comprar;
-- a encomenda **não pode ser entregue com saldo devedor**.
+- a encomenda só é confirmada se o dia de entrega tiver capacidade de produção livre;
+- a produção só inicia se houver material em estoque; caso contrário, o sistema informa exatamente o que comprar;
+- a encomenda não pode ser entregue com saldo devedor.
 
 ## 3. Como a solução melhora o funcionamento da empresa?
 
-- **Menos retrabalho:** a produção sempre trabalha com a versão mais recente da personalização.
-- **Prazos realistas:** o atendente consulta a agenda antes de prometer uma data.
-- **Atendimento rápido:** a situação da encomenda (status, saldo, pendências) sai em uma única consulta.
-- **Nenhuma entrega sem pagamento conferido.**
-- **Compras na medida certa**, calculadas a partir das encomendas confirmadas.
-- **Visão de lucro:** custo de material, descontos, margem e retrabalhos por encomenda.
-- **Rastreabilidade:** o histórico registra quem fez cada mudança e quando.
+- Menos retrabalho: a produção sempre trabalha com a versão mais recente da personalização.
+- Prazos realistas: o atendente consulta a agenda antes de prometer uma data.
+- Atendimento rápido: a situação da encomenda (status, saldo, pendências) sai em uma única consulta.
+- Nenhuma entrega sem pagamento conferido.
+- Compras na medida certa, calculadas a partir das encomendas confirmadas.
+- Visão de lucro: custo de material, descontos, margem e retrabalhos por encomenda.
+- Rastreabilidade: o histórico registra quem fez cada mudança e quando.
 
 ## 4. O que entra na primeira versão e o que fica de fora?
 
