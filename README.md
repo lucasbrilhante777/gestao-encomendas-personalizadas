@@ -199,14 +199,17 @@ aplica as migrations e valida o mapeamento JPA contra o banco (`ddl-auto: valida
 
 Fluxo: atualizar a `main` → criar uma branch `feature/...` → commits pequenos e descritivos → push → Pull Request para a `main`.
 
-| Branch sugerida | Escopo | Depende de |
-|---|---|---|
-| `feature/cadastros-base` | clientes, colaboradores, materiais e produtos (ficha técnica) | — |
-| `feature/cadastro-encomendas` | criar encomenda, itens, confirmar, data, cancelar, responsáveis | cadastros-base |
-| `feature/alteracoes-producao` | alterações + ciência, iniciar produção, pronta, necessidade de compra | cadastro-encomendas |
-| `feature/agenda-capacidade` | agenda e disponibilidade, validação de capacidade | cadastro-encomendas |
-| `feature/controle-pagamentos` | pagamentos, desconto, pendentes, entrega | cadastro-encomendas |
-| `feature/consulta-pedidos` | pesquisa, situação, em risco, rentabilidade | cadastro-encomendas |
+| Branch | Pull Request | Escopo | Depende de |
+|---|---|---|---|
+| `feature/cadastros-base` | #1 | clientes, colaboradores, materiais (estoque e necessidade de compra) e produtos (ficha técnica) | — |
+| `feature/cadastro-encomendas` | #2 | agenda de capacidade, cadastro e fluxo de encomendas, alterações com ciência da produção, consultas e testes | cadastros-base |
+| `feature/controle-pagamentos` | #3 | pagamentos (sinal, parcial, quitação), pendentes de recebimento, entrega e roteiro de demonstração | cadastro-encomendas |
+
+Ordem de integração: os cadastros base vêm primeiro, porque a encomenda usa cliente, produto e colaborador.
+Pagamentos e entrega dependem da encomenda.
+
+Próximas funcionalidades sugeridas para novas branches: `feature/autenticacao` (perfis de acesso),
+`feature/interface-web` e `feature/notificacoes-cliente`.
 
 Padrão de mensagens de commit: `feat: ...`, `fix: ...`, `docs: ...`, `test: ...`, `refactor: ...`.
 
