@@ -48,9 +48,11 @@ seguindo a mesma estrutura do projeto de referência da disciplina.
 - **Complexidade do sistema:** o domínio é pequeno, mas tem regras importantes (fluxo de status, bloqueios
   de entrega/produção). As regras ficam **dentro das entidades** (métodos de domínio como `confirmar()`,
   `registrarEntrega()`), e não em setters genéricos — isso garante que nenhuma camada burle uma regra.
-- **Equipe:** a divisão em camadas (`controller → service → repository`) é conhecida por todos os integrantes,
-  e a separação por módulo (`cliente`, `encomenda`, `pagamento`...) permite que **cada integrante trabalhe em
-  uma pasta/branch diferente** com poucos conflitos no Git.
+- **Desenvolvimento:** o projeto foi feito individualmente, e a divisão em camadas
+  (`controller → service → repository`) é um padrão conhecido, simples de manter por uma pessoa só.
+  A separação por módulo (`cliente`, `encomenda`, `pagamento`...) permite desenvolver **cada funcionalidade
+  em uma branch própria**. Se o projeto crescer e ganhar mais desenvolvedores, cada um pode assumir um
+  módulo, com poucos conflitos no Git.
 
 ### Organização do código
 
@@ -195,7 +197,10 @@ aplica as migrations e valida o mapeamento JPA contra o banco (`ddl-auto: valida
 
 ---
 
-## 6. Organização do trabalho em equipe (Git/GitHub)
+## 6. Organização do trabalho (Git/GitHub)
+
+O projeto foi desenvolvido individualmente. Em vez de dividir o trabalho entre integrantes, cada conjunto
+de funcionalidades foi desenvolvido em uma branch própria e integrado à `main` por Pull Request.
 
 Fluxo: atualizar a `main` → criar uma branch `feature/...` → commits pequenos e descritivos → push → Pull Request para a `main`.
 

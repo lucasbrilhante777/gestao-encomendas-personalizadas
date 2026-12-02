@@ -26,7 +26,7 @@ pedido, atraso por falta de material e entrega sem conferir o pagamento) acontec
 estava com uma pessoa diferente. Organizar a encomenda como registro central também é o que viabiliza
 resolver P1, P2, P4 e P5.
 
-## 2. Como a equipe pretende enfrentar o problema?
+## 2. Como pretendo enfrentar o problema?
 
 Com uma API (back-end) onde **a encomenda é o registro central** e todas as ações passam por ela.
 O atendimento, a produção e o proprietário consultam e atualizam o **mesmo** registro, sem retrabalho.
