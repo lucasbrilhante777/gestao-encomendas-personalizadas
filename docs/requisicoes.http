@@ -1,12 +1,13 @@
 ### Roteiro de demonstração. Rode a aplicação no perfil local (dados de exemplo carregados).
 ### Colaboradores do seed: 1=Ana (atendimento), 2=Bruno (produção), 3=Carla (produção), 4=Diego (entregas), 5=Eduardo (proprietário)
 ### Produtos do seed: 1=Caneca, 2=Camiseta, 3=Kit presente caneca
-### Ajuste as datas para dias futuros antes de executar.
+### A data de entrega fica na variável @dataEntrega: se ela já tiver passado, troque só ali.
 
 @base = http://localhost:8080
+@dataEntrega = 2027-03-15
 
 ### 1. Atendente consulta se a data cabe na produção antes de prometer
-GET {{base}}/agenda/disponibilidade?data=2026-12-20&minutosNecessarios=700
+GET {{base}}/agenda/disponibilidade?data={{dataEntrega}}&minutosNecessarios=700
 
 ### 2. Registrar a encomenda que chegou pelo WhatsApp
 POST {{base}}/encomendas
@@ -16,7 +17,7 @@ Content-Type: application/json
   "clienteId": 1,
   "canalOrigem": "WHATSAPP",
   "ocasiao": "Aniversario de 15 anos",
-  "dataEntregaPrevista": "2026-12-20",
+  "dataEntregaPrevista": "{{dataEntrega}}",
   "colaboradorId": 1,
   "itens": [
     { "produtoId": 3, "quantidade": 20, "personalizacao": "Nome: Maria 15 anos - tema floral rosa" }
@@ -98,7 +99,7 @@ Content-Type: application/json
 GET {{base}}/encomendas/1
 
 ### 16. Rentabilidade (custo, margem, retrabalhos)
-GET {{base}}/encomendas/rentabilidade?inicio=2026-01-01&fim=2026-12-31
+GET {{base}}/encomendas/rentabilidade?inicio=2026-01-01&fim=2027-12-31
 
 ### --- Outras consultas úteis ---
 
@@ -121,4 +122,4 @@ Content-Type: application/json
 GET {{base}}/agenda
 
 ### Pesquisa com filtros
-GET {{base}}/encomendas?status=CONFIRMADA&dataInicio=2026-12-01&dataFim=2026-12-31
+GET {{base}}/encomendas?status=CONFIRMADA&dataInicio=2026-12-01&dataFim=2027-12-31
