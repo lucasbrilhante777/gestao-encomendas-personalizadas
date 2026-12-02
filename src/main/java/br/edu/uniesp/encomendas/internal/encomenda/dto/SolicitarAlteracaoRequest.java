@@ -4,10 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-/**
- * Mudança pedida pelo cliente. Se itemId for informado, a personalização do item é
- * substituída por novaPersonalizacao; caso contrário é uma observação geral.
- */
 public record SolicitarAlteracaoRequest(
         @NotNull(message = "Informe o colaborador que recebeu a alteração")
         Long colaboradorId,

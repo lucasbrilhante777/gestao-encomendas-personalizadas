@@ -6,7 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Situação financeira de uma encomenda: quanto custa, quanto já foi pago e quanto falta. */
 public record ExtratoPagamentoResponse(
         Long encomendaId,
         String codigo,

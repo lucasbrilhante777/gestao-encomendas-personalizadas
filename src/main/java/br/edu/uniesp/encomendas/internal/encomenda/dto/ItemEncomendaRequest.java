@@ -12,7 +12,6 @@ public record ItemEncomendaRequest(
         @Positive(message = "A quantidade deve ser maior que zero")
         Integer quantidade,
 
-        /* Opcional: se não informado, usa o preço base do produto. */
         @PositiveOrZero(message = "O preço unitário não pode ser negativo")
         BigDecimal precoUnitario,
 

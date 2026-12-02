@@ -22,7 +22,6 @@ public class EntregaService {
     private final EncomendaService encomendaService;
     private final ColaboradorService colaboradorService;
 
-    /** A entidade Encomenda bloqueia a entrega se ela não estiver pronta ou tiver saldo devedor. */
     @Transactional
     public EntregaResponse registrarEntrega(Long encomendaId, RegistrarEntregaRequest request) {
         EncomendaEntity encomenda = encomendaService.buscarEntidadePorId(encomendaId);

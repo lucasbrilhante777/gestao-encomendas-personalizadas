@@ -1,4 +1,3 @@
--- Dados de exemplo carregados apenas no perfil "local" (H2) para facilitar a demonstração.
 INSERT INTO colaboradores (nome, funcao, telefone) VALUES
     ('Ana Atendimento', 'ATENDIMENTO', '83999990001'),
     ('Bruno Producao', 'PRODUCAO', '83999990002'),

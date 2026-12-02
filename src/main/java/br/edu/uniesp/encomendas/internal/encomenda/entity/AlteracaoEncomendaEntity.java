@@ -9,10 +9,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-/**
- * Registro de uma mudança pedida pelo cliente depois que a encomenda foi aberta.
- * Enquanto a produção não confirmar ciência, a encomenda não avança na produção.
- */
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -44,7 +40,6 @@ public class AlteracaoEncomendaEntity {
     @Column(nullable = false, length = 30)
     private StatusAlteracao status = StatusAlteracao.PENDENTE_CIENCIA;
 
-    /** Verdadeiro quando a alteração chegou com a produção já iniciada (custo de retrabalho). */
     @Column(name = "gera_retrabalho", nullable = false)
     private boolean geraRetrabalho;
 

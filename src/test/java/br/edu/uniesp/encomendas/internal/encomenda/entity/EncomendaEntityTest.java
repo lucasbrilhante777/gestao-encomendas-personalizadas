@@ -17,7 +17,6 @@ import java.time.LocalDate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Testes das regras de negócio da encomenda, sem banco de dados. */
 class EncomendaEntityTest {
 
     private ColaboradorEntity atendente;

@@ -9,7 +9,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Visão completa da encomenda: a "fonte única" que atendimento, produção e proprietário consultam. */
 public record EncomendaDetalheResponse(
         Long id,
         String codigo,

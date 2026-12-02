@@ -1,5 +1,3 @@
--- Toda mudança pedida pelo cliente fica registrada aqui e só é liberada
--- para a produção depois que alguém da produção confirma ciência.
 CREATE TABLE alteracoes_encomenda
 (
     id                      BIGSERIAL     NOT NULL,

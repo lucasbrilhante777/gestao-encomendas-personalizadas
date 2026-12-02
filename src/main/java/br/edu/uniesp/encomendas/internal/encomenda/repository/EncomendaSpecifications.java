@@ -8,10 +8,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Filtros opcionais da pesquisa de encomendas. Só os filtros informados entram na consulta,
- * o que evita parâmetros nulos (que o PostgreSQL não consegue tipar).
- */
 public final class EncomendaSpecifications {
 
     private EncomendaSpecifications() {

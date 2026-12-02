@@ -1,4 +1,3 @@
--- Relacionamento N:N entre encomendas e colaboradores responsáveis
 CREATE TABLE encomenda_responsaveis
 (
     encomenda_id   BIGINT NOT NULL,

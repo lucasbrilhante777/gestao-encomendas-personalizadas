@@ -24,8 +24,6 @@ public class EncomendaController {
 
     private final EncomendaService encomendaService;
 
-    // ------------------------------------------- feature/cadastro-encomendas
-
     @PostMapping
     public ResponseEntity<CriarEncomendaResponse> criar(@Valid @RequestBody CriarEncomendaRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(encomendaService.criarEncomenda(request));
@@ -72,8 +70,6 @@ public class EncomendaController {
         return ResponseEntity.ok(encomendaService.removerResponsavel(id, colaboradorId));
     }
 
-    // ---------------------------------------------- feature/alteracoes-producao
-
     @PostMapping("/{id}/alteracoes")
     public ResponseEntity<EncomendaDetalheResponse> solicitarAlteracao(@PathVariable Long id,
                                                                        @Valid @RequestBody SolicitarAlteracaoRequest request) {
@@ -104,8 +100,6 @@ public class EncomendaController {
         return ResponseEntity.ok(encomendaService.marcarComoPronta(id, request));
     }
 
-    // ---------------------------------------------- feature/consulta-pedidos
-
     @GetMapping
     public ResponseEntity<Page<EncomendaResumoResponse>> pesquisar(
             @RequestParam(required = false) StatusEncomenda status,
@@ -135,8 +129,6 @@ public class EncomendaController {
     public ResponseEntity<List<SituacaoEncomendaResponse>> listarEmRisco() {
         return ResponseEntity.ok(encomendaService.listarEmRisco());
     }
-
-    // ---------------------------------------------- feature/controle-pagamentos (financeiro)
 
     @PatchMapping("/{id}/desconto")
     public ResponseEntity<EncomendaDetalheResponse> aplicarDesconto(@PathVariable Long id,

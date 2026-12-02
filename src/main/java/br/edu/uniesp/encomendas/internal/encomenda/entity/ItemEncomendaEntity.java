@@ -36,7 +36,6 @@ public class ItemEncomendaEntity {
     @Column(nullable = false, length = 1000)
     private String personalizacao;
 
-    /** Incrementada a cada alteração, para a produção saber que está olhando a versão mais recente. */
     @Column(name = "versao_personalizacao", nullable = false)
     private Integer versaoPersonalizacao = 1;
 
@@ -59,7 +58,6 @@ public class ItemEncomendaEntity {
         this.versaoPersonalizacao = 1;
     }
 
-    /** Só a encomenda altera a personalização, sempre registrando uma AlteracaoEncomenda. */
     void alterarPersonalizacao(String novaPersonalizacao) {
         this.personalizacao = novaPersonalizacao;
         this.versaoPersonalizacao++;

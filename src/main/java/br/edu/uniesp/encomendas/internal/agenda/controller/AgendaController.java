@@ -21,7 +21,6 @@ public class AgendaController {
 
     private final AgendaService agendaService;
 
-    /** Ocupação da produção dia a dia (padrão: próximos 14 dias). */
     @GetMapping
     public ResponseEntity<List<OcupacaoDiaResponse>> consultar(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
@@ -31,7 +30,6 @@ public class AgendaController {
         return ResponseEntity.ok(agendaService.consultarAgenda(dataInicio, dataFim));
     }
 
-    /** O atendente consulta antes de prometer uma data ao cliente. */
     @GetMapping("/disponibilidade")
     public ResponseEntity<DisponibilidadeResponse> verificarDisponibilidade(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data,

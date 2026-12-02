@@ -63,7 +63,6 @@ public class ColaboradorService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Colaborador", id));
     }
 
-    /** Usado pelos outros módulos: toda ação registrada precisa de um colaborador ativo identificado. */
     @Transactional(readOnly = true)
     public ColaboradorEntity buscarAtivoPorId(Long id) {
         ColaboradorEntity colaborador = buscarEntidadePorId(id);

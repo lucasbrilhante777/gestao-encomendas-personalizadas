@@ -18,11 +18,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-/**
- * Agenda de produção: mostra quanto de cada dia já está comprometido para que o atendimento
- * não prometa datas em que a produção já está lotada.
- * Simplificação da 1ª versão: a carga de uma encomenda é contada no dia da entrega prevista.
- */
 @Service
 @RequiredArgsConstructor
 public class AgendaService {
@@ -68,10 +63,6 @@ public class AgendaService {
                 proximaDataDisponivel(data, minutosNecessarios, null));
     }
 
-    /**
-     * Impede que uma encomenda seja confirmada (ou remarcada) para um dia sem capacidade.
-     * A própria encomenda é desconsiderada no cálculo, para permitir remarcações e inclusão de itens.
-     */
     @Transactional(readOnly = true)
     public void validarCapacidade(EncomendaEntity encomenda, LocalDate data) {
         int necessarios = encomenda.getTempoProducaoMinutos();

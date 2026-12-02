@@ -40,8 +40,6 @@ public class EncomendaService {
     private final AgendaService agendaService;
     private final EncomendasProperties properties;
 
-    // ------------------------------------------------------------- cadastro
-
     @Transactional
     public CriarEncomendaResponse criarEncomenda(CriarEncomendaRequest request) {
         ClienteEntity cliente = clienteService.buscarEntidadePorId(request.clienteId());
@@ -73,8 +71,6 @@ public class EncomendaService {
         return EncomendaMapper.paraDetalheResposta(encomenda);
     }
 
-    // ------------------------------------------------------------- consultas
-
     @Transactional(readOnly = true)
     public Page<EncomendaResumoResponse> pesquisar(StatusEncomenda status, Long clienteId,
                                                    LocalDate dataInicio, LocalDate dataFim, Pageable pageable) {
@@ -100,7 +96,6 @@ public class EncomendaService {
         return EncomendaMapper.paraSituacao(encomenda, properties.diasAlertaPrazo());
     }
 
-    /** Encomendas não prontas com entrega vencida ou dentro do prazo de alerta. */
     @Transactional(readOnly = true)
     public List<SituacaoEncomendaResponse> listarEmRisco() {
         LocalDate limite = LocalDate.now().plusDays(properties.diasAlertaPrazo());
@@ -113,7 +108,6 @@ public class EncomendaService {
                 .toList();
     }
 
-    /** Mural da produção: tudo que o atendimento alterou e a produção ainda não viu. */
     @Transactional(readOnly = true)
     public List<AlteracaoPendenteResponse> listarAlteracoesPendentes() {
         return encomendaRepository.findByStatusIn(StatusEncomenda.EM_ANDAMENTO).stream()
@@ -132,8 +126,6 @@ public class EncomendaService {
                 .toList();
     }
 
-    // -------------------------------------------------------- fluxo/status
-
     @Transactional
     public EncomendaDetalheResponse confirmar(Long id, AcaoEncomendaRequest request) {
         EncomendaEntity encomenda = buscarEntidadePorId(id);
@@ -143,10 +135,6 @@ public class EncomendaService {
         return EncomendaMapper.paraDetalheResposta(encomenda);
     }
 
-    /**
-     * Verifica se há material para todos os itens. Se houver, baixa o estoque, apura o custo e inicia
-     * a produção; se não houver, a encomenda fica AGUARDANDO_MATERIAL com a lista do que falta.
-     */
     @Transactional
     public ResultadoProducaoResponse iniciarProducao(Long id, AcaoEncomendaRequest request) {
         EncomendaEntity encomenda = buscarEntidadePorId(id);
@@ -219,8 +207,6 @@ public class EncomendaService {
         return EncomendaMapper.paraDetalheResposta(encomenda);
     }
 
-    // ----------------------------------------------------------- alterações
-
     @Transactional
     public EncomendaDetalheResponse solicitarAlteracao(Long id, SolicitarAlteracaoRequest request) {
         EncomendaEntity encomenda = buscarEntidadePorId(id);
@@ -238,8 +224,6 @@ public class EncomendaService {
         return EncomendaMapper.paraDetalheResposta(encomenda);
     }
 
-    // --------------------------------------------------------- responsáveis
-
     @Transactional
     public EncomendaDetalheResponse atribuirResponsavel(Long id, Long colaboradorId) {
         EncomendaEntity encomenda = buscarEntidadePorId(id);
@@ -253,8 +237,6 @@ public class EncomendaService {
         encomenda.removerResponsavel(colaboradorService.buscarEntidadePorId(colaboradorId));
         return EncomendaMapper.paraDetalheResposta(encomenda);
     }
-
-    // -------------------------------------------------------------- apoio
 
     @Transactional(readOnly = true)
     public EncomendaEntity buscarEntidadePorId(Long id) {

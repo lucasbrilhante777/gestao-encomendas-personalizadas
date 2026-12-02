@@ -7,9 +7,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Resposta rápida para o atendente quando o cliente pergunta "minha encomenda fica pronta na data?".
- */
 public record SituacaoEncomendaResponse(
         String codigo,
         String cliente,

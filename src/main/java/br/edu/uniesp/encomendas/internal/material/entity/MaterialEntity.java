@@ -47,10 +47,6 @@ public class MaterialEntity {
         this.ativo = true;
     }
 
-    /**
-     * Registra a chegada de uma compra. O custo unitário passa a ser a média ponderada
-     * entre o estoque atual e o que foi comprado, para o cálculo de custo das encomendas.
-     */
     public void registrarEntrada(BigDecimal quantidade, BigDecimal custoUnitarioCompra) {
         if (quantidade == null || quantidade.signum() <= 0) {
             throw new RegraNegocioException("A quantidade de entrada deve ser maior que zero.");

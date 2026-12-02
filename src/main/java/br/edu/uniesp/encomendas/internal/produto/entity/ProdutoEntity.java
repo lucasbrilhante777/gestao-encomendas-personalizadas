@@ -30,7 +30,6 @@ public class ProdutoEntity {
     @Column(name = "preco_base", nullable = false, precision = 10, scale = 2)
     private BigDecimal precoBase;
 
-    /** Tempo médio de produção de UMA unidade; usado para calcular a ocupação da agenda. */
     @Column(name = "tempo_producao_minutos", nullable = false)
     private Integer tempoProducaoMinutos;
 
@@ -67,7 +66,6 @@ public class ProdutoEntity {
         this.tempoProducaoMinutos = tempoProducaoMinutos;
     }
 
-    /** Inclui o material na ficha técnica ou atualiza a quantidade se ele já estiver lá. */
     public void definirMaterial(MaterialEntity material, BigDecimal quantidadePorUnidade) {
         materiais.stream()
                 .filter(pm -> pm.getMaterial().getId().equals(material.getId()))
