@@ -1,36 +1,31 @@
 # Gestão de Encomendas Personalizadas
 
-API REST para uma pequena empresa que produz e vende **produtos personalizados sob encomenda**
+API REST para uma pequena empresa que produz e vende produtos personalizados sob encomenda
 (aniversários, casamentos, eventos corporativos...). O sistema substitui o controle espalhado em
-celulares, cadernos e planilhas por **uma fonte única e confiável** sobre cada encomenda: o que foi
+celulares, cadernos e planilhas por uma fonte única e confiável sobre cada encomenda: o que foi
 pedido, o que mudou, se há material, em que dia cabe na produção, quanto já foi pago e quando foi entregue.
-
-> Projeto acadêmico — UNIESP. A análise completa do problema (1ª etapa) está em
-> [`docs/levantamento-problema.md`](docs/levantamento-problema.md).
-
----
 
 ## 1. Problema priorizado
 
-O problema central é a **falta de uma fonte única de informação sobre a encomenda**. Dele derivam os
+O problema central é a falta de uma fonte única de informação sobre a encomenda. Dele derivam os
 prejuízos relatados pelo proprietário:
 
 | Sintoma relatado | Causa | Como o sistema resolve |
 |---|---|---|
-| Produto feito com informação antiga | Alteração do cliente fica no WhatsApp do atendente | Alteração é registrada na encomenda, a personalização do item é versionada e a **produção precisa confirmar ciência**; enquanto houver alteração pendente, a produção não inicia nem conclui |
-| Prazos prometidos em dias lotados | Ninguém enxerga todos os compromissos | **Agenda de produção** com capacidade diária; a confirmação é bloqueada se o dia não comporta, sugerindo a próxima data livre |
-| Produção parada por falta de material / compras em excesso | Não se sabe o que cada produto consome | **Ficha técnica** por produto; ao iniciar a produção o estoque é verificado e baixado; relatório de **necessidade de compra** com a quantidade exata |
-| Entrega sem conferir o pagamento | Sinal e parciais anotados de forma solta | Pagamentos registrados por encomenda (sinal, parcial, quitação) e **entrega bloqueada com saldo devedor** |
-| "Está pronta na data?" demora para responder | Informação distribuída entre pessoas | Endpoint de **situação** com status, dias para entrega, saldo e pendências |
-| Não sabe o que dá lucro | Custos não são apurados | Custo de material apurado na produção; relatório de **rentabilidade** com margem e retrabalhos |
+| Produto feito com informação antiga | Alteração do cliente fica no WhatsApp do atendente | Alteração é registrada na encomenda, a personalização do item é versionada e a produção precisa confirmar ciência; enquanto houver alteração pendente, a produção não inicia nem conclui |
+| Prazos prometidos em dias lotados | Ninguém enxerga todos os compromissos | Agenda de produção com capacidade diária; a confirmação é bloqueada se o dia não comporta, sugerindo a próxima data livre |
+| Produção parada por falta de material / compras em excesso | Não se sabe o que cada produto consome | Ficha técnica por produto; ao iniciar a produção o estoque é verificado e baixado; relatório de necessidade de compra com a quantidade exata |
+| Entrega sem conferir o pagamento | Sinal e parciais anotados de forma solta | Pagamentos registrados por encomenda (sinal, parcial, quitação) e entrega bloqueada com saldo devedor |
+| "Está pronta na data?" demora para responder | Informação distribuída entre pessoas | Endpoint de situação com status, dias para entrega, saldo e pendências |
+| Não sabe o que dá lucro | Custos não são apurados | Custo de material apurado na produção; relatório de rentabilidade com margem e retrabalhos |
 
 ### Escopo da 1ª versão
 
-**Contempla:** cadastro de clientes, colaboradores, materiais e produtos (com ficha técnica);
+Contempla: cadastro de clientes, colaboradores, materiais e produtos (com ficha técnica);
 registro e acompanhamento de encomendas; alterações com confirmação da produção; agenda de capacidade;
 controle de estoque e necessidade de compra; pagamentos; entrega; relatórios de situação, risco e rentabilidade.
 
-**Fica de fora (versões futuras):** autenticação/perfis de acesso, integração automática com
+Fica de fora (versões futuras): autenticação/perfis de acesso, integração automática com
 WhatsApp/Instagram, emissão de nota fiscal, interface web/mobile (a API já permite construí-la),
 notificações ao cliente, agenda distribuída por dia de produção (hoje a carga é contada no dia da entrega).
 
@@ -38,20 +33,20 @@ notificações ao cliente, agenda distribuída por dia de produção (hoje a car
 
 ## 2. Arquitetura
 
-**Monólito modular em camadas** (*layered architecture* organizada por funcionalidade — *package by feature*),
+Monólito modular em camadas (layered architecture organizada por funcionalidade — package by feature),
 seguindo a mesma estrutura do projeto de referência da disciplina.
 
 ### Justificativa
 
-- **Negócio:** uma empresa de 8 pessoas, com orçamento limitado, precisa de algo simples de implantar e manter.
+- Negócio: uma empresa de 8 pessoas, com orçamento limitado, precisa de algo simples de implantar e manter.
   Um único serviço Spring Boot + um banco PostgreSQL rodam em um servidor barato; não há necessidade de microsserviços.
-- **Complexidade do sistema:** o domínio é pequeno, mas tem regras importantes (fluxo de status, bloqueios
-  de entrega/produção). As regras ficam **dentro das entidades** (métodos de domínio como `confirmar()`,
+- Complexidade do sistema: o domínio é pequeno, mas tem regras importantes (fluxo de status, bloqueios
+  de entrega/produção). As regras ficam dentro das entidades (métodos de domínio como `confirmar()`,
   `registrarEntrega()`), e não em setters genéricos — isso garante que nenhuma camada burle uma regra.
-- **Desenvolvimento:** o projeto foi feito individualmente, e a divisão em camadas
+- Desenvolvimento: o projeto foi feito individualmente, e a divisão em camadas
   (`controller → service → repository`) é um padrão conhecido, simples de manter por uma pessoa só.
-  A separação por módulo (`cliente`, `encomenda`, `pagamento`...) permite desenvolver **cada funcionalidade
-  em uma branch própria**. Se o projeto crescer e ganhar mais desenvolvedores, cada um pode assumir um
+  A separação por módulo (`cliente`, `encomenda`, `pagamento`...) permite desenvolver cada funcionalidade
+  em uma branch própria. Se o projeto crescer e ganhar mais desenvolvedores, cada um pode assumir um
   módulo, com poucos conflitos no Git.
 
 ### Organização do código
@@ -87,7 +82,7 @@ src/main/resources
 | `dto` | `record`s de entrada (`...Request`) e saída (`...Response`) — a entidade nunca é exposta |
 | `mapper` | Conversão entidade ⇄ DTO (classes utilitárias estáticas) |
 | `service` | Orquestra o caso de uso e a transação (`@Transactional`); busca entidades de outros módulos pelo service deles |
-| `entity` | Entidades JPA com **métodos modificadores de domínio** que aplicam as regras de negócio |
+| `entity` | Entidades JPA com métodos modificadores de domínio que aplicam as regras de negócio |
 | `repository` | Interfaces Spring Data JPA |
 
 ---
@@ -158,13 +153,13 @@ stateDiagram-v2
 
 Exemplos prontos para executar: [`docs/requisicoes.http`](docs/requisicoes.http) (IntelliJ/VS Code REST Client).
 
-Erros seguem o padrão `ProblemDetail`: **400** validação, **404** recurso não encontrado, **422** regra de negócio violada.
+Erros seguem o padrão `ProblemDetail`: 400 validação, 404 recurso não encontrado, 422 regra de negócio violada.
 
 ---
 
 ## 5. Como executar
 
-**Pré-requisito:** JDK 21. O Maven não precisa estar instalado (o projeto usa o wrapper `mvnw`).
+Pré-requisito: JDK 21. O Maven não precisa estar instalado (o projeto usa o wrapper `mvnw`).
 
 ### Modo local (H2 em memória + dados de exemplo)
 
