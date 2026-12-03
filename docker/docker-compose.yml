@@ -10,7 +10,8 @@ services:
       POSTGRES_PASSWORD: 123456
 
     ports:
-      - "5432:5432"
+      # Porta no computador: 5432 por padrão; use POSTGRES_PORTA se ela já estiver ocupada.
+      - "${POSTGRES_PORTA:-5432}:5432"
 
     volumes:
       - encomendas_postgres_data:/var/lib/postgresql/data
