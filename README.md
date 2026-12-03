@@ -171,7 +171,10 @@ Erros seguem o padrão `ProblemDetail`: **400** validação, **404** recurso nã
 ```bash
 ./mvnw spring-boot:run
 ```
-No Windows: `mvnw.cmd spring-boot:run`
+No Windows (PowerShell): `.\mvnw.cmd spring-boot:run`
+
+> Se aparecer `JAVA_HOME not found`, aponte para o JDK 21 antes de rodar, por exemplo:
+> `$env:JAVA_HOME = "C:\caminho\do\jdk-21"`
 
 - API: http://localhost:8080
 - Console do H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:encomendas`, usuário `sa`, sem senha)
