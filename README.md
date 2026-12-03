@@ -151,7 +151,7 @@ stateDiagram-v2
 | Entrega | `POST /encomendas/{id}/entrega` · `GET /encomendas/{id}/entrega` | entrega |
 | Agenda | `GET /agenda?inicio=&fim=` · `GET /agenda/disponibilidade?data=&minutosNecessarios=` | capacidade |
 
-Exemplos prontos para executar: [`docs/requisicoes.http`](docs/requisicoes.http) (IntelliJ/VS Code REST Client).
+Todas as requisições estão prontas no Insomnia: [`docs/insomnia-colecao.json`](docs/insomnia-colecao.json) (ver seção 5).
 
 Erros seguem o padrão `ProblemDetail`: 400 validação, 404 recurso não encontrado, 422 regra de negócio violada.
 
@@ -175,6 +175,20 @@ No Windows (PowerShell): `.\mvnw.cmd spring-boot:run`
 - Console do H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:encomendas`, usuário `sa`, sem senha)
 - Os dados de exemplo (5 colaboradores, 2 clientes, 5 materiais e 3 produtos com ficha técnica) são
   carregados automaticamente por `db/seed/V100__dados_exemplo.sql`.
+
+Também é possível rodar pelo IntelliJ: abrir a pasta do projeto e executar a classe `GestaoEncomendasApplication`.
+
+### Testando a API com o Insomnia
+
+1. No Insomnia, use Import e escolha o arquivo `docs/insomnia-colecao.json`.
+2. A coleção "Gestão de Encomendas Personalizadas" tem 65 requisições em 9 pastas. O ambiente já define
+   `base_url` (`http://localhost:8080`) e `data_entrega` (data usada nas encomendas).
+3. Com a aplicação recém iniciada, execute a pasta "1. Demonstração" em ordem: ela mostra o fluxo completo de uma
+   encomenda, incluindo os bloqueios (produção com alteração não vista e entrega com saldo devedor).
+4. As demais pastas podem ser executadas em seguida, na ordem em que aparecem.
+
+Os ids usados nas requisições consideram o banco recém iniciado. Como o H2 fica em memória, reiniciar a aplicação
+volta tudo ao estado inicial.
 
 ### Com PostgreSQL (Docker)
 

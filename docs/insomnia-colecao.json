@@ -1,0 +1,1250 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-03T11:59:33.555Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_gestao_encomendas",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Gestão de Encomendas Personalizadas",
+      "description": "API do projeto. Rode a aplicação no perfil local (dados de exemplo) e execute a pasta 1 em ordem.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "data_entrega": "2027-03-15"
+      },
+      "dataPropertyOrder": null,
+      "isPrivate": false
+    },
+    {
+      "_id": "fld_1",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "1. Demonstração (executar em ordem)",
+      "description": "",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_2",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "01 - Consultar disponibilidade da data",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agenda/disponibilidade?data={{ _.data_entrega }}&minutosNecessarios=700",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 2,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_3",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "02 - Registrar encomenda (WhatsApp)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 3,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteId\": 1,\n  \"canalOrigem\": \"WHATSAPP\",\n  \"ocasiao\": \"Aniversario de 15 anos\",\n  \"dataEntregaPrevista\": \"{{ _.data_entrega }}\",\n  \"colaboradorId\": 1,\n  \"itens\": [\n    {\n      \"produtoId\": 3,\n      \"quantidade\": 20,\n      \"personalizacao\": \"Nome: Maria 15 anos - tema floral rosa\"\n    }\n  ]\n}"
+      }
+    },
+    {
+      "_id": "req_4",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "03 - Confirmar encomenda",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/1/confirmar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_5",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "04 - Registrar sinal",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/1/pagamentos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 5,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valor\": 500,\n  \"tipo\": \"SINAL\",\n  \"forma\": \"PIX\",\n  \"colaboradorId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_6",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "05 - Cliente altera a personalização",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/1/alteracoes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 6,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 1,\n  \"descricao\": \"Cliente trocou a cor do tema para azul\",\n  \"itemId\": 1,\n  \"novaPersonalizacao\": \"Nome: Maria 15 anos - tema floral AZUL\"\n}"
+      }
+    },
+    {
+      "_id": "req_7",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "06 - Iniciar produção (bloqueado: alteração sem ciência)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/1/iniciar-producao",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 7,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_8",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "07 - Mural da produção: alterações pendentes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/alteracoes-pendentes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 8,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_9",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "08 - Produção confirma ciência",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/1/alteracoes/1/ciencia",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 9,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "09 - Iniciar produção",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/1/iniciar-producao",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 10,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "10 - Marcar como pronta",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/1/pronta",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "11 - Situação para o atendente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/1/situacao",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 12,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "12 - Entregar (bloqueado: saldo devedor)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/1/entrega",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 13,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"tipo\": \"RETIRADA_NA_LOJA\",\n  \"recebidoPor\": \"Maria Souza\",\n  \"colaboradorId\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "13 - Quitar saldo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/1/pagamentos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 14,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valor\": 600,\n  \"tipo\": \"QUITACAO\",\n  \"forma\": \"DINHEIRO\",\n  \"colaboradorId\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "14 - Entregar",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/1/entrega",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 15,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"tipo\": \"RETIRADA_NA_LOJA\",\n  \"recebidoPor\": \"Maria Souza\",\n  \"colaboradorId\": 4\n}"
+      }
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "15 - Detalhe completo com histórico",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 16,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "16 - Rentabilidade",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/rentabilidade?inicio=2026-01-01&fim=2027-12-31",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 17,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_18",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "2. Clientes",
+      "description": "",
+      "metaSortKey": 18
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Listar clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 19,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Buscar cliente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 20,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Criar cliente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 21,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Joana Lima\",\n  \"telefone\": \"83977770001\",\n  \"email\": \"joana@exemplo.com\",\n  \"observacoes\": \"Prefere contato pelo WhatsApp\"\n}"
+      }
+    },
+    {
+      "_id": "req_22",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Atualizar cliente",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/clientes/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 22,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Souza\",\n  \"telefone\": \"83988880001\",\n  \"email\": \"maria.souza@exemplo.com\",\n  \"observacoes\": null\n}"
+      }
+    },
+    {
+      "_id": "req_23",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Inativar cliente",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/clientes/2/inativar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 23,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_24",
+      "_type": "request",
+      "parentId": "fld_18",
+      "name": "Ativar cliente",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/clientes/2/ativar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 24,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_25",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "3. Colaboradores",
+      "description": "",
+      "metaSortKey": 25
+    },
+    {
+      "_id": "req_26",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Listar colaboradores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/colaboradores",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 26,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_27",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Buscar colaborador",
+      "method": "GET",
+      "url": "{{ _.base_url }}/colaboradores/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 27,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_28",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Criar colaborador",
+      "method": "POST",
+      "url": "{{ _.base_url }}/colaboradores",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 28,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fernanda\",\n  \"funcao\": \"PRODUCAO\",\n  \"telefone\": \"83999990006\"\n}"
+      }
+    },
+    {
+      "_id": "req_29",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Atualizar colaborador",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/colaboradores/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 29,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Atendimento\",\n  \"funcao\": \"ATENDIMENTO\",\n  \"telefone\": \"83999990001\"\n}"
+      }
+    },
+    {
+      "_id": "req_30",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Inativar colaborador",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/colaboradores/5/inativar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 30,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_31",
+      "_type": "request",
+      "parentId": "fld_25",
+      "name": "Ativar colaborador",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/colaboradores/5/ativar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 31,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_32",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "4. Materiais e estoque",
+      "description": "",
+      "metaSortKey": 32
+    },
+    {
+      "_id": "req_33",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Listar materiais",
+      "method": "GET",
+      "url": "{{ _.base_url }}/materiais",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 33,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_34",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Buscar material",
+      "method": "GET",
+      "url": "{{ _.base_url }}/materiais/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 34,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_35",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Criar material",
+      "method": "POST",
+      "url": "{{ _.base_url }}/materiais",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 35,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Papel fotografico\",\n  \"unidadeMedida\": \"FOLHA\",\n  \"estoqueMinimo\": 30,\n  \"custoUnitario\": 1.2\n}"
+      }
+    },
+    {
+      "_id": "req_36",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Atualizar material",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/materiais/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 36,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Caneca de porcelana branca\",\n  \"estoqueMinimo\": 25\n}"
+      }
+    },
+    {
+      "_id": "req_37",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Registrar entrada (compra)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/materiais/3/entradas",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 37,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"quantidade\": 10,\n  \"custoUnitario\": 15\n}"
+      }
+    },
+    {
+      "_id": "req_38",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Ajustar estoque (inventário)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/materiais/5/ajuste-estoque",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 38,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"quantidadeContada\": 45\n}"
+      }
+    },
+    {
+      "_id": "req_39",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Materiais abaixo do mínimo",
+      "method": "GET",
+      "url": "{{ _.base_url }}/materiais/abaixo-do-minimo",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 39,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_40",
+      "_type": "request",
+      "parentId": "fld_32",
+      "name": "Necessidade de compra",
+      "method": "GET",
+      "url": "{{ _.base_url }}/materiais/necessidade-compra",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 40,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_41",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "5. Produtos e ficha técnica",
+      "description": "",
+      "metaSortKey": 41
+    },
+    {
+      "_id": "req_42",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 42,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_43",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Buscar produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 43,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_44",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Criar produto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 44,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Camiseta infantil\",\n  \"descricao\": \"Camiseta infantil sublimada\",\n  \"precoBase\": 39.9,\n  \"tempoProducaoMinutos\": 25\n}"
+      }
+    },
+    {
+      "_id": "req_45",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Atualizar produto",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/1",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 45,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Caneca personalizada\",\n  \"descricao\": \"Caneca de porcelana com arte sublimada\",\n  \"precoBase\": 38,\n  \"tempoProducaoMinutos\": 20\n}"
+      }
+    },
+    {
+      "_id": "req_46",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Definir material na ficha técnica",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/produtos/2/materiais",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 46,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"materialId\": 4,\n  \"quantidade\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_47",
+      "_type": "request",
+      "parentId": "fld_41",
+      "name": "Remover material da ficha técnica",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produtos/2/materiais/4",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 47,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_48",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "6. Encomendas (usa a encomenda 2)",
+      "description": "",
+      "metaSortKey": 48
+    },
+    {
+      "_id": "req_49",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Criar encomenda 2 (presencial)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 49,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteId\": 2,\n  \"canalOrigem\": \"PRESENCIAL\",\n  \"ocasiao\": \"Evento corporativo\",\n  \"dataEntregaPrevista\": \"{{ _.data_entrega }}\",\n  \"colaboradorId\": 1,\n  \"itens\": [\n    {\n      \"produtoId\": 1,\n      \"quantidade\": 15,\n      \"personalizacao\": \"Logo da XPTO\"\n    }\n  ]\n}"
+      }
+    },
+    {
+      "_id": "req_50",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Incluir item",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/2/itens",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 50,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produtoId\": 2,\n  \"quantidade\": 5,\n  \"personalizacao\": \"Camisetas da equipe com logo\"\n}"
+      }
+    },
+    {
+      "_id": "req_51",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Remover item",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/encomendas/2/itens/3",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 51,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_52",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Alterar data de entrega",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/2/data-entrega",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 52,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 1,\n  \"novaData\": \"2027-03-20\"\n}"
+      }
+    },
+    {
+      "_id": "req_53",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Aplicar desconto",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/2/desconto",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 53,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 5,\n  \"valor\": 25,\n  \"motivo\": \"Cliente frequente\"\n}"
+      }
+    },
+    {
+      "_id": "req_54",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Atribuir responsável",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/encomendas/2/responsaveis/3",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 54,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_55",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Remover responsável",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/encomendas/2/responsaveis/3",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 55,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_56",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Registrar pagamento parcial",
+      "method": "POST",
+      "url": "{{ _.base_url }}/encomendas/2/pagamentos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 56,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valor\": 100,\n  \"tipo\": \"PARCIAL\",\n  \"forma\": \"CARTAO_DEBITO\",\n  \"colaboradorId\": 1,\n  \"observacao\": \"Primeira parcela\"\n}"
+      }
+    },
+    {
+      "_id": "req_57",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Pesquisar encomendas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 57,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_58",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Pesquisar com filtros",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas?status=RECEBIDA&clienteId=2&dataInicio=2026-12-01&dataFim=2027-12-31",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 58,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_59",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Buscar por id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/2",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 59,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_60",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Situação",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/2/situacao",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 60,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_61",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Encomendas em risco",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/em-risco",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 61,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_62",
+      "_type": "request",
+      "parentId": "fld_48",
+      "name": "Cancelar encomenda",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/encomendas/2/cancelar",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 62,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"colaboradorId\": 5,\n  \"motivo\": \"Cliente desistiu do evento\"\n}"
+      }
+    },
+    {
+      "_id": "fld_63",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "7. Pagamentos e entrega (consultas)",
+      "description": "",
+      "metaSortKey": 63
+    },
+    {
+      "_id": "req_64",
+      "_type": "request",
+      "parentId": "fld_63",
+      "name": "Extrato de pagamentos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/1/pagamentos",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 64,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_65",
+      "_type": "request",
+      "parentId": "fld_63",
+      "name": "Pendentes de recebimento",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pagamentos/pendentes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 65,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_66",
+      "_type": "request",
+      "parentId": "fld_63",
+      "name": "Consultar entrega",
+      "method": "GET",
+      "url": "{{ _.base_url }}/encomendas/1/entrega",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 66,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_67",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "8. Agenda de produção",
+      "description": "",
+      "metaSortKey": 67
+    },
+    {
+      "_id": "req_68",
+      "_type": "request",
+      "parentId": "fld_67",
+      "name": "Agenda dos próximos 14 dias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agenda",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 68,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_69",
+      "_type": "request",
+      "parentId": "fld_67",
+      "name": "Agenda por período",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agenda?inicio=2027-03-10&fim={{ _.data_entrega }}",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 69,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_70",
+      "_type": "request",
+      "parentId": "fld_67",
+      "name": "Disponibilidade de uma data",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agenda/disponibilidade?data={{ _.data_entrega }}&minutosNecessarios=500",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 70,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_71",
+      "_type": "request_group",
+      "parentId": "wrk_gestao_encomendas",
+      "name": "9. Exemplos de erro",
+      "description": "",
+      "metaSortKey": 71
+    },
+    {
+      "_id": "req_72",
+      "_type": "request",
+      "parentId": "fld_71",
+      "name": "400 - Dados inválidos",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 72,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"telefone\": \"abc\"\n}"
+      }
+    },
+    {
+      "_id": "req_73",
+      "_type": "request",
+      "parentId": "fld_71",
+      "name": "404 - Recurso não encontrado",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/999",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 73,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_74",
+      "_type": "request",
+      "parentId": "fld_71",
+      "name": "422 - Telefone repetido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "description": "",
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 74,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Outra Maria\",\n  \"telefone\": \"83988880001\"\n}"
+      }
+    }
+  ]
+}
