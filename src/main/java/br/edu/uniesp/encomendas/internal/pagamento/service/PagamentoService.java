@@ -40,10 +40,6 @@ public class PagamentoService {
         return PagamentoMapper.paraExtrato(encomendaService.buscarEntidadePorId(encomendaId));
     }
 
-    /**
-     * Encomendas em andamento que ainda têm valor a receber, ordenadas pela data de entrega.
-     * As PRONTAS aparecem primeiro, pois são as que serão entregues em breve.
-     */
     @Transactional(readOnly = true)
     public List<ExtratoPagamentoResponse> listarPendentesDeRecebimento() {
         return encomendaRepository.findByStatusIn(StatusEncomenda.EM_ANDAMENTO).stream()

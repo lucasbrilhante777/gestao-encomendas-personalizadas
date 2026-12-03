@@ -23,7 +23,6 @@ import java.util.*;
 @RequiredArgsConstructor
 public class MaterialService {
 
-    /** Encomendas confirmadas que ainda vão consumir material. */
     private static final Set<StatusEncomenda> AGUARDANDO_CONSUMO =
             EnumSet.of(StatusEncomenda.CONFIRMADA, StatusEncomenda.AGUARDANDO_MATERIAL);
 
@@ -90,10 +89,6 @@ public class MaterialService {
         buscarEntidadePorId(id).ativar();
     }
 
-    /**
-     * Soma o que todas as encomendas confirmadas (ainda não produzidas) vão consumir e compara
-     * com o estoque atual. Retorna apenas os materiais que precisam ser comprados.
-     */
     @Transactional(readOnly = true)
     public List<NecessidadeCompraResponse> calcularNecessidadeCompra() {
         Map<MaterialEntity, BigDecimal> necessidadeTotal = new LinkedHashMap<>();

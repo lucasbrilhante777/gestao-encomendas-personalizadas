@@ -3,7 +3,6 @@ package br.edu.uniesp.encomendas.internal.encomenda.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Ajuda o proprietário a ver quais encomendas deram lucro, custaram mais ou geraram retrabalho. */
 public record RentabilidadeResponse(
         String codigo,
         String cliente,

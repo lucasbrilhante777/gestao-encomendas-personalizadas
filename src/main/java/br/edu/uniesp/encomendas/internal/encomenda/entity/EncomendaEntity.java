@@ -21,10 +21,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/**
- * Raiz do agregado "encomenda". Toda mudança de situação passa por aqui, o que garante
- * uma fonte única de verdade sobre o pedido: itens, alterações, pagamentos e entrega.
- */
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -65,7 +61,6 @@ public class EncomendaEntity {
     @Column(name = "motivo_desconto", length = 255)
     private String motivoDesconto;
 
-    /** Custo dos materiais consumidos, apurado quando a produção é iniciada. */
     @Column(name = "custo_materiais", nullable = false, precision = 10, scale = 2)
     private BigDecimal custoMateriais = BigDecimal.ZERO;
 
@@ -114,8 +109,6 @@ public class EncomendaEntity {
                 "Encomenda registrada via " + canalOrigem + ".");
     }
 
-    // ------------------------------------------------------------------ itens
-
     public ItemEncomendaEntity adicionarItem(ProdutoEntity produto, Integer quantidade,
                                              BigDecimal precoUnitario, String personalizacao) {
         if (this.status != StatusEncomenda.RECEBIDA && this.status != StatusEncomenda.CONFIRMADA) {
@@ -134,12 +127,6 @@ public class EncomendaEntity {
         this.itens.remove(item);
     }
 
-    // ------------------------------------------------------------- alterações
-
-    /**
-     * Registra uma mudança pedida pelo cliente. Se envolver um item, a personalização é atualizada
-     * na hora (nunca fica só no celular do atendente) e a produção precisa confirmar ciência.
-     */
     public AlteracaoEncomendaEntity solicitarAlteracao(String descricao, Long itemId, String novaPersonalizacao,
                                                        ColaboradorEntity registradaPor) {
         if (!StatusEncomenda.EM_ANDAMENTO.contains(this.status)) {
@@ -194,8 +181,6 @@ public class EncomendaEntity {
                 "Data de entrega alterada de " + anterior + " para " + novaData + ".");
     }
 
-    // ---------------------------------------------------------- fluxo de status
-
     public void confirmar(String responsavel) {
         if (this.status != StatusEncomenda.RECEBIDA) {
             throw new RegraNegocioException("Somente encomendas recebidas podem ser confirmadas.");
@@ -206,7 +191,6 @@ public class EncomendaEntity {
         alterarStatus(StatusEncomenda.CONFIRMADA, responsavel, "Encomenda confirmada com o cliente.");
     }
 
-    /** Verifica se a produção pode começar (status e alterações) antes mesmo de checar materiais. */
     public void validarInicioProducao() {
         if (this.status != StatusEncomenda.CONFIRMADA && this.status != StatusEncomenda.AGUARDANDO_MATERIAL) {
             throw new RegraNegocioException("A produção só pode ser iniciada em encomendas confirmadas ou aguardando material.");
@@ -246,8 +230,6 @@ public class EncomendaEntity {
         alterarStatus(StatusEncomenda.CANCELADA, responsavel, observacao);
     }
 
-    // ----------------------------------------------------- pagamentos/entrega
-
     public PagamentoEntity registrarPagamento(BigDecimal valor, TipoPagamento tipo, FormaPagamento forma,
                                               ColaboradorEntity recebidoPor, String observacao) {
         if (this.status.isFinalizada()) {
@@ -286,7 +268,6 @@ public class EncomendaEntity {
         adicionarHistorico(this.status, this.status, responsavel, "Desconto de R$ " + valor + " concedido: " + motivo);
     }
 
-    /** Regra central do problema de pagamentos: nada é entregue sem o saldo zerado. */
     public EntregaEntity registrarEntrega(TipoEntrega tipo, String endereco, String recebidoPor,
                                           ColaboradorEntity entregador) {
         if (this.status != StatusEncomenda.PRONTA) {
@@ -301,8 +282,6 @@ public class EncomendaEntity {
         return this.entrega;
     }
 
-    // ------------------------------------------------------------ responsáveis
-
     public void atribuirResponsavel(ColaboradorEntity colaborador) {
         if (!colaborador.isAtivo()) {
             throw new RegraNegocioException("Somente colaboradores ativos podem ser responsáveis por encomendas.");
@@ -315,8 +294,6 @@ public class EncomendaEntity {
         this.responsaveis.remove(colaborador);
         colaborador.getEncomendas().remove(this);
     }
-
-    // ---------------------------------------------------------------- cálculos
 
     public BigDecimal getValorItens() {
         return itens.stream().map(ItemEncomendaEntity::getSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -350,7 +327,6 @@ public class EncomendaEntity {
         return alteracoes.stream().filter(AlteracaoEncomendaEntity::isGeraRetrabalho).count();
     }
 
-    /** Soma, por material, quanto será consumido para produzir todos os itens da encomenda. */
     public Map<MaterialEntity, BigDecimal> calcularNecessidadeMateriais() {
         Map<MaterialEntity, BigDecimal> necessidade = new LinkedHashMap<>();
         for (ItemEncomendaEntity item : itens) {
@@ -362,7 +338,6 @@ public class EncomendaEntity {
         return necessidade;
     }
 
-    /** Lista do que impede a encomenda de seguir normalmente — usada pelo atendimento. */
     public List<String> listarPendencias(int diasAlertaPrazo) {
         List<String> pendencias = new ArrayList<>();
         if (this.status.isFinalizada()) {
@@ -390,8 +365,6 @@ public class EncomendaEntity {
         }
         return pendencias;
     }
-
-    // ---------------------------------------------------------------- internos
 
     private ItemEncomendaEntity buscarItem(Long itemId) {
         return this.itens.stream()

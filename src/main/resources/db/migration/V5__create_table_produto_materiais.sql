@@ -1,4 +1,3 @@
--- Ficha técnica: quanto de cada material é consumido para produzir UMA unidade do produto
 CREATE TABLE produto_materiais
 (
     id          BIGSERIAL      NOT NULL,

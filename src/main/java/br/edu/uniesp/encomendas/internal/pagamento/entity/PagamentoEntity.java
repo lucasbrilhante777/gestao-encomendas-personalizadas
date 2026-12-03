@@ -11,10 +11,6 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * Pagamento recebido de uma encomenda. É um registro imutável: depois de lançado
- * não é editado, garantindo um histórico confiável de tudo que foi recebido.
- */
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

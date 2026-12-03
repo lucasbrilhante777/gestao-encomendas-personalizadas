@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-/** Inclui ou atualiza um material na ficha técnica do produto (quantidade por unidade produzida). */
 public record DefinirMaterialProdutoRequest(
         @NotNull(message = "O material é obrigatório")
         Long materialId,
